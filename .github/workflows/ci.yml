@@ -6,7 +6,7 @@ on:
   pull_request:
 
 permissions:
-  contents: read          # menor privilégio para o GITHUB_TOKEN
+  contents: read
 
 jobs:
   lint:
