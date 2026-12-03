@@ -10,5 +10,5 @@ RUN useradd -r -u 10001 appuser
 USER appuser
 
 EXPOSE 8080
-HEALTHCHECK --interval=30s --timeout=3s CMD python -c "import urllib.request as u; u.urlopen('http://localhost:8080/saude')"
+HEALTHCHECK --interval=30s --timeout=3s CMD ["python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8080/saude')"]
 CMD ["gunicorn", "-b", "0.0.0.0:8080", "app:app"]

@@ -14,10 +14,15 @@ jobs:
     steps:
       - name: checkout repo 
         uses: actions/checkout@v4
+      - name: find dockerfile 
+        run: | 
+          LOCATION=$(git ls-files | grep -i 'dockerfile' | head -1)
+          if [ -z "$LOCATION" ]; then echo "::error::could not find dockerfile"; exit 1; fi 
+          echo "DOCKERFILE=$LOCATION" >> "$GITHUB_ENV"
       - name: lint docker
-        uses: hadolint/hadolint-action@3.1.0
+        uses: hadolint/hadolint-action@v3.5.0
         with:
-          dockerfile: dockerfile
+          dockerfile: ${{ env.DOCKERFILE }}
           failure-threshold: warning
 
 
