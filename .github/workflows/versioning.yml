@@ -1,0 +1,21 @@
+name: Versioning
+
+on:
+  push:
+    tags: 
+      - 'v0.1.0'
+    
+permissions:
+  contents: read
+
+jobs:
+  api-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout repo
+        uses: actions/checkout@v4
+
+      - name: Docker install
+        run: |
+          docker build -t trilhashop-api:v1 .
+          docker run -d --name api -p 8080:8080 trilhashop-api:v1
