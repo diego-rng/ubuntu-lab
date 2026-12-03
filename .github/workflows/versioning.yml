@@ -60,7 +60,7 @@ jobs:
         run: |
           docker run -d --name api -p 8080:8080 trilhashop-api:test
           curl --fail --silent --show-error \
-            --retry 10 --retry-delay 2 --retry-connrefused \
+            --retry 10 --retry-delay 2 --retry-all-errors \
             http://localhost:8080/saude
 
       - name: show container logs on failure
