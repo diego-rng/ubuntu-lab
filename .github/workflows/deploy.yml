@@ -27,6 +27,9 @@ jobs:
     runs-on: self-hosted
     environment: prod
     steps:
+      - name: checkout repo
+        uses: actions/checkout@v4
+        
       - name: Deploy 
         run: |
           docker compose pull
