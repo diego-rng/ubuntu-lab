@@ -1,0 +1,35 @@
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout repo
+        uses: actions/checkout@v4
+
+      - name: lint docker
+        uses: hadolint/hadolint-action@v3.5.0
+        with: 
+          dockerfile: Dockerfile
+          failure-threshold: warning
+    
+  
+  deploy: 
+    needs: lint
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - name: Deploy via SSH
+        env: 
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          install -m 600 /dev/null key && printf '%s' "$KEY" > key
+          ssh -i key -o StrictHostKeyChecking=accept-new deploy@${{ vars.HOST }} "docker compose pull && docker compose up -d"
