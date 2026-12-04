@@ -24,12 +24,10 @@ jobs:
   
   deploy: 
     needs: lint
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     environment: prod
     steps:
-      - name: Deploy via SSH
-        env: 
-          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+      - name: Deploy 
         run: |
-          install -m 600 /dev/null key && printf '%s' "$KEY" > key
-          ssh -i key -o StrictHostKeyChecking=accept-new deploy@${{ vars.HOST }} "docker compose pull && docker compose up -d"
+          docker compose pull
+          docker compose up -d
